@@ -1,7 +1,5 @@
 # Implementación de Odoo 20 para una empresa de remediación ambiental
 
-![Portada](recursos/portada.png)
-
 Este es un caso práctico de consultoría funcional en Odoo. Tomé una empresa parecida a una en la que trabajé, levanté sus procesos, configuré Odoo 20 Enterprise con la localización mexicana, cargué los datos y probé la operación completa: compra, producción, venta, facturación electrónica y cierre contable.
 
 La empresa, sus clientes, proveedores y cifras son ficticios. Todo se hizo en una base de prueba de Odoo Online en diciembre de 2026, y el RFC EKU9003173C9 es el de pruebas que publica el SAT.
