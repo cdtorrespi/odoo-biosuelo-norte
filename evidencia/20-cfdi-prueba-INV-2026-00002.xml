@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CFDI 4.0 timbrado en el AMBIENTE DE PRUEBAS del PAC (Solución Factible). Sin validez fiscal. RFC y certificado de prueba publicados por el SAT. Por legibilidad se omitieron el atributo Certificado y los sellos SelloCFD y SelloSAT del timbre. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Sello="LbsM+BHcjmeFy6050Ntm6X8zvOIxgpvIyejWNzhLt5RyVI+N1CiLfVmijLHoPmP2nxgph+TCkBmhCAoqC/lzy9GcyGSwp759M9yzinj1B0hH0UQmPlE5cjkK27SmyhrR3b8GnDxU6c2/5S/plEplYPfO3hr9osuquDGhU7BZKzZUdaNO8vJdQv39BrW2Ob5Jsx4TbNUGOcL9sone60c9te8WmUazUUABqHDNTCpmeuHKvovNVWMIw0p+0OMTQ8TfT+f3QIwP9HaDQAQw6O2GuHdp9VhW2PeWJyI3jA1zVPr9Y2SeE2VcN4y5cUri3Ro+j2N8ZtOtw7V3YiLQZNwYLQ==" Fecha="2026-12-02T11:25:07" Folio="2" Serie="INV/2026/" FormaPago="99" NoCertificado="30001000000500003416" CondicionesDePago="30 días" SubTotal="10400.00" Moneda="MXN" Total="12064.00" TipoDeComprobante="I" Exportacion="01" MetodoPago="PPD" LugarExpedicion="31000">
+            <cfdi:Emisor Rfc="EKU9003173C9" Nombre="BIOSUELO NORTE" RegimenFiscal="601"/>
+            <cfdi:Receptor Rfc="XAXX010101000" Nombre="GASOLINERA LAS MISIONES," DomicilioFiscalReceptor="31000" RegimenFiscalReceptor="616" UsoCFDI="S01"/>
+            <cfdi:Conceptos>
+                    <cfdi:Concepto ClaveProdServ="47131907" NoIdentificacion="PT-002" Cantidad="20.000000" ClaveUnidad="H87" Unidad="UNIDADES" Descripcion="[PT-002] Cordón absorbente BN-CA 3 m" ValorUnitario="520.000000" Importe="10400.000000" ObjetoImp="02">
+                        <cfdi:Impuestos>
+                            <cfdi:Traslados>
+                                    <cfdi:Traslado Base="10400.000000" Importe="1664.000000" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000"/>
+                            </cfdi:Traslados>
+                        </cfdi:Impuestos>
+                    </cfdi:Concepto>
+            </cfdi:Conceptos>
+            <cfdi:Impuestos TotalImpuestosTrasladados="1664.00">
+                <cfdi:Traslados>
+                        <cfdi:Traslado Base="10400.00" Importe="1664.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000"/>
+                </cfdi:Traslados>
+            </cfdi:Impuestos>
+        <cfdi:Complemento><tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd" Version="1.1" UUID="61FF17BE-F343-455F-9FA4-E68743D209B1" FechaTimbrado="2026-12-02T11:25:08" RfcProvCertif="SFE0807172W7" NoCertificadoSAT="30001000000500003442"/></cfdi:Complemento></cfdi:Comprobante>

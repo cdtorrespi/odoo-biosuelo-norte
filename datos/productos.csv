@@ -1,0 +1,19 @@
+﻿Referencia interna,Nombre,Tipo de producto,Categoría de producto,Unidad,Coste,Precio de venta,Puede venderse,Puede comprarse,Seguimiento,Clave SAT
+CS-001,Análisis de laboratorio TPH por muestra,Servicio,Servicios / Servicios ambientales,Service Unit,1350,,No,Sí,,77101700
+CS-002,Renta de retroexcavadora por día,Servicio,Servicios / Servicios ambientales,Días,4200,,No,Sí,,72141702
+IN-001,Tambo metálico 200 L para residuos peligrosos,Bienes,Bienes / Insumos de obra,Unidades,650,,No,Sí,,47121709
+IN-002,Overol desechable de protección química,Bienes,Bienes / Insumos de obra,Unidades,185,,No,Sí,,46181503
+IN-003,Kit para derrames químicos,Bienes,Bienes / Insumos de obra,Unidades,1800,2900,Sí,Sí,,46182407
+MP-001,Composta orgánica,Bienes,Bienes / Materia prima,kg,3.5,,No,Sí,Por lotes,10171504
+MP-002,Urea granulada 46%,Bienes,Bienes / Materia prima,kg,14,,No,Sí,Por lotes,10171507
+MP-003,Fosfato diamónico (DAP),Bienes,Bienes / Materia prima,kg,18,,No,Sí,Por lotes,10171616
+MP-004,Consorcio bacteriano degradador de hidrocarburos,Bienes,Bienes / Materia prima,L,420,,No,Sí,Por lotes,10171801
+MP-005,Saco de polipropileno tejido 25 kg,Bienes,Bienes / Materia prima,Unidades,6.5,,No,Sí,,24111500
+MP-006,Fibra de polipropileno absorbente,Bienes,Bienes / Materia prima,kg,62,,No,Sí,Por lotes,11151511
+MP-007,Malla de polipropileno para funda,Bienes,Bienes / Materia prima,m,9,,No,Sí,,11162110
+MP-008,Cuerda de polipropileno 6 mm,Bienes,Bienes / Materia prima,m,2.8,,No,Sí,,31151503
+PT-001,Biorremediador BN-25 (saco 25 kg),Bienes,Bienes / Producto terminado,Unidades,,1450,Sí,No,Por lotes,10171801
+PT-002,Cordón absorbente BN-CA 3 m,Bienes,Bienes / Producto terminado,Unidades,,520,Sí,No,Por lotes,47131907
+SV-001,Estudio de caracterización de suelo,Servicio,Servicios / Servicios ambientales,Service Unit,,48000,Sí,No,,77101701
+SV-002,Remediación de suelo por biorremediación,Servicio,Servicios / Servicios ambientales,t,,1850,Sí,No,,76130000
+SV-003,Recolección y transporte de residuos peligrosos (por viaje),Servicio,Servicios / Servicios ambientales,Service Unit,,9500,Sí,No,,78101800

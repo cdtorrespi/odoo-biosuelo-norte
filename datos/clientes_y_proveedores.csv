@@ -1,0 +1,12 @@
+﻿Nombre,Tipo,RFC,Ciudad,C.P.,Régimen fiscal,Uso CFDI,Plazo de pago,Límite de crédito
+"Ensambles Térmicos del Norte, S.A. de C.V.",Cliente,,Ciudad Juárez,32575,601,G03,30 días,500000
+"Componentes Automotrices Sierra, S.A. de C.V.",Cliente,,Chihuahua,31109,601,G03,45 días,350000
+"Minera Valle de Plata, S.A. de C.V.",Cliente,,Hidalgo del Parral,33800,601,G03,"30 % ahora, el resto en 60 días",1200000
+"Gasolinera Las Misiones, S.A. de C.V.",Cliente,,Delicias,33000,601,G03,30 días,80000
+Público en general,Cliente,XAXX010101000,Chihuahua,31000,616,S01,Pago inmediato,0
+"Agroinsumos del Norte, S.A. de C.V.",Proveedor,,Cuauhtémoc,31500,601,,30 días,
+"Compostas y Abonos de Chihuahua, S.A. de C.V.",Proveedor,,Chihuahua,31200,601,,15 días,
+"BioCultivos Ambientales, S.A. de C.V.",Proveedor,,Monterrey,64000,601,,30 días,
+"Polímeros y Fibras del Norte, S.A. de C.V.",Proveedor,,Ciudad Juárez,32000,601,,30 días,
+"Laboratorio Ambiental Analítico, S.C.",Proveedor,,Chihuahua,31125,601,,15 días,
+Roberto Chávez Mendoza,Proveedor,,Chihuahua,31050,612,,15 días,
