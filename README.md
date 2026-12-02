@@ -34,7 +34,7 @@ Lo que necesitaba resolver:
 
 ## Resultados
 
-| | |
+| Indicador | Resultado |
 | --- | --- |
 | Compras | 4 órdenes por $92,250 + IVA, recibidas con lote y facturadas |
 | Costo real BN-25 | $564.50 por saco; se vende en $1,450 (margen de 61%) |
