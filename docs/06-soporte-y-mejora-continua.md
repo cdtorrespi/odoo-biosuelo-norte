@@ -24,6 +24,14 @@ Durante las pruebas aparecieron 8 incidencias; 4 están resueltas y 4 quedan pen
 | Cuenta propia para la mano de obra absorbida por producción | Hoy se abona a 601.84.01 Otros gastos generales; una cuenta dedicada hace legible el estado de resultados | 1 h |
 | Fecha de caducidad en el consorcio bacteriano | Alerta antes de usar un lote vencido | 1 h, estándar |
 
+## Antes de un arranque real
+
+1. Cargar el CSD real de la empresa y usar la razón social exacta de su constancia: el ambiente de pruebas aceptó "BIOSUELO NORTE" con el RFC de pruebas, pero en producción el nombre del emisor debe coincidir con la constancia de situación fiscal.
+2. Capturar el RFC y la razón social sin régimen societario de clientes y proveedores (hoy vacíos por ser empresas ficticias).
+3. Crear usuarios por rol para que la aprobación de compras aplique (ver UAT-03).
+4. Enviar la producción terminada a la ubicación Producto terminado (INC-06).
+5. Registrar los costos de obra (laboratorio, maquinaria) con la cuenta analítica del proyecto para medir su margen.
+
 ## Modelo de soporte después del arranque
 
 | Etapa | Duración | Atención |

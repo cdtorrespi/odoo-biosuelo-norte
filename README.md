@@ -1,99 +1,64 @@
 # Implementación de Odoo 20 para una empresa de remediación ambiental
 
-Caso práctico de consultoría funcional: levantamiento, Fit/Gap, configuración, pruebas UAT y cierre contable de una implementación de **Odoo 20 Enterprise** con **localización mexicana** para una empresa que combina servicios por proyecto y manufactura.
+![Portada](recursos/portada.png)
 
-> **Aviso:** Biosuelo Norte, S.A. de C.V., sus clientes, proveedores y cifras son ficticios. El proyecto se ejecutó en una base de prueba de Odoo Online en diciembre de 2026. El RFC usado (EKU9003173C9) es el RFC de pruebas publicado por el SAT.
+Este es un caso práctico de consultoría funcional en Odoo. Tomé una empresa parecida a una en la que trabajé, levanté sus procesos, configuré Odoo 20 Enterprise con la localización mexicana, cargué los datos y probé la operación completa: compra, producción, venta, facturación electrónica y cierre contable.
 
-## El caso
+La empresa, sus clientes, proveedores y cifras son ficticios. Todo se hizo en una base de prueba de Odoo Online en diciembre de 2026, y el RFC EKU9003173C9 es el de pruebas que publica el SAT.
 
-Biosuelo Norte (Chihuahua, 35 empleados) da servicios de remediación de suelos y transporte de residuos peligrosos, y fabrica dos productos: el **Biorremediador BN-25** (saco de 25 kg) y el **Cordón absorbente BN-CA** (3 m). Trabaja con CONTPAQi y Excel.
+## La empresa
 
-| Problema | Objetivo | Solución en Odoo |
-| --- | --- | --- |
-| No conoce el costo real de sus productos | Costo calculado en cada lote | Listas de materiales, costo por hora de centro de trabajo, costo promedio |
-| Anticipos de proyectos mal aplicados | Anticipos en la cuenta 206 y amortizados en la factura final | Factura de anticipo desde el pedido de venta |
-| No sabe la rentabilidad de cada proyecto | Margen por proyecto | El servicio de remediación crea su proyecto y cuenta analítica |
-| Material e insumos sin control | Existencias por ubicación y por lote | Ubicaciones y trazabilidad por lote |
-| Compras sin autorización | Compras mayores a $50,000 aprobadas | Aprobación en dos niveles |
-| Cierre contable lento | Asientos generados por la operación | Valuación perpetua y cierre de inventario |
+Biosuelo Norte tiene 35 empleados en Chihuahua. Hace proyectos de remediación de suelos contaminados con hidrocarburos y fabrica dos productos que también vende por separado: un biorremediador en saco de 25 kg (BN-25) y un cordón absorbente de 3 m (BN-CA). Llevaba su operación en CONTPAQi y Excel.
 
-## Alcance
+Lo que necesitaba resolver:
 
-**Módulos:** Contabilidad (localización MX), Inventario, Compras, Fabricación y Ventas.
-**Fuera de alcance:** nómina, CRM, comisiones de vendedores y timbrado en ambiente productivo (el timbrado se probó en el ambiente de pruebas del PAC con el certificado de pruebas del SAT).
+- No sabía cuánto le cuesta fabricar cada producto.
+- No podía rastrear qué lote de materia prima llevaba cada saco.
+- Los anticipos de los proyectos se registraban como venta.
+- No conocía el margen de cada proyecto.
+- Las compras grandes no pasaban por ninguna autorización.
+- Los asientos de inventario se capturaban a mano al cierre de mes.
+
+## Cómo quedó en Odoo
+
+| Pantalla | Qué se ve |
+| --- | --- |
+| ![Compra](evidencia/04-compra-recibido-y-facturado.png) | **1. Compra.** La orden, lo recibido y lo facturado por el proveedor coinciden al 100%. |
+| ![Recepción con lote](evidencia/01-recepcion-consorcio-lote-CB-2612-01.png) | **2. Recepción.** Cada entrada de materia prima se registra con su número de lote. |
+| ![Producción](evidencia/07-orden-produccion-bn25.png) | **3. Producción.** Odoo descuenta la materia prima y calcula el costo real del saco: $564.50. |
+| ![Trazabilidad](evidencia/08-trazabilidad-lote-bn25.png) | **4. Trazabilidad.** Desde el lote del producto terminado se ven los lotes de materia prima que lleva. |
+| ![Anticipo](evidencia/11-factura-anticipo.png) | **5. Anticipo.** El 30% del proyecto minero ($271,962) se factura al confirmar el pedido y queda en la cuenta de anticipos, no en ventas. |
+| ![Entrega parcial](evidencia/13-pedido-pendiente-backorder.png) | **6. Entrega parcial.** Lo que no hay en almacén queda pendiente sin detener lo que sí se puede entregar. |
+| ![Factura](evidencia/15-factura-con-costo-de-venta.png) | **7. Factura.** El mismo asiento registra la venta, el IVA y el costo de lo vendido. El CFDI 4.0 se timbró en el ambiente de pruebas del PAC. |
+| ![Balanza](evidencia/18-balanza-despues-del-cierre.png) | **8. Cierre.** Después del cierre de inventario, el inventario y la contabilidad coinciden: diferencia de $0. |
 
 ## Resultados
 
-| Indicador | Resultado |
+| | |
 | --- | --- |
-| Compras recibidas con lote y facturadas | 4 órdenes, $92,250 + IVA, coincidencia 100% orden–recepción–factura |
-| Costo real BN-25 | $564.50 por saco (precio de venta $1,450, margen 61%) |
-| Costo real BN-CA | $179.40 por pieza (precio de venta $520, margen 66%) |
-| Anticipo de proyecto facturado | $271,962 (30% de un pedido de $906,540) |
-| Diferencia inventario físico vs. contabilidad | $0 después del cierre de inventario |
-| CFDI 4.0 timbrado en ambiente de pruebas del PAC | UUID 61FF17BE-F343-455F-9FA4-E68743D209B1 ([XML](evidencia/20-cfdi-prueba-INV-2026-00002.xml)) |
-| Pruebas UAT | 11 ejecutadas: 8 aprobadas, 2 aprobadas con observación, 1 fallida (con causa y acción) |
+| Compras | 4 órdenes por $92,250 + IVA, recibidas con lote y facturadas |
+| Costo real BN-25 | $564.50 por saco; se vende en $1,450 (margen de 61%) |
+| Costo real BN-CA | $179.40 por pieza; se vende en $520 (margen de 66%) |
+| Anticipo de proyecto | $271,962, el 30% de un pedido de $906,540 |
+| Inventario contra contabilidad | $0 de diferencia después del cierre |
+| CFDI 4.0 de prueba | UUID 61FF17BE-F343-455F-9FA4-E68743D209B1 ([XML](evidencia/20-cfdi-prueba-INV-2026-00002.xml)) |
+| Pruebas | 11 casos: 8 aprobados, 2 con observación y 1 fallido, con su causa y solución |
 
-## Flujo implementado
-
-```mermaid
-flowchart LR
-    subgraph Compras
-        A[Solicitud de compra] --> B{"¿Mayor a $50,000?"}
-        B -- Sí --> C[Aprobación de gerencia]
-        B -- No --> D[Orden de compra]
-        C --> D
-        D --> E[Recepción con lote]
-        E --> F[Factura de proveedor]
-    end
-    subgraph Fabricación
-        G[Orden de producción] --> H[Consumo de lotes de materia prima]
-        H --> I[Producto terminado con lote y costo real]
-    end
-    subgraph Ventas
-        J[Pedido de venta] --> K[Proyecto y cuenta analítica]
-        J --> L[Factura de anticipo 30%]
-        J --> M[Entrega total o parcial]
-        M --> N[Factura de lo entregado con costo de venta]
-    end
-    subgraph Contabilidad
-        O[Cierre de inventario] --> P[Balanza de comprobación]
-    end
-    E --> G
-    I --> M
-    F --> O
-    N --> O
-```
+Módulos usados: Contabilidad, Inventario, Compras, Fabricación y Ventas. Nómina, CRM y el timbrado real quedaron fuera.
 
 ## Documentación
 
-| Documento | Contenido |
+| Documento | Qué contiene |
 | --- | --- |
-| [01 · Levantamiento y Fit/Gap](docs/01-levantamiento-y-fit-gap.md) | Talleres, proceso actual y futuro, matriz de 14 requerimientos |
-| [02 · Plan maestro de solución](docs/02-plan-maestro-de-solucion.md) | Decisiones de diseño por módulo y su justificación |
-| [03 · Migración de datos](docs/03-migracion-de-datos.md) | Mapeo, limpieza, orden de carga y cuadres |
-| [04 · Scripts UAT](docs/04-scripts-uat.md) | 11 casos de prueba con resultado y evidencia |
-| [05 · Plan de capacitación](docs/05-plan-de-capacitacion.md) | Sesiones por perfil y gestión del cambio |
-| [06 · Soporte y mejora continua](docs/06-soporte-y-mejora-continua.md) | Incidencias encontradas, causa raíz y mejoras propuestas |
-| [07 · Personalizaciones](docs/07-personalizaciones.md) | Evaluación de 3 solicitudes de desarrollo |
+| [01 Levantamiento](docs/01-levantamiento-y-fit-gap.md) | Cómo trabaja hoy la empresa, qué necesita y qué cubre Odoo sin programar (14 requerimientos) |
+| [02 Plan de solución](docs/02-plan-maestro-de-solucion.md) | Cómo configuré cada módulo y por qué |
+| [03 Migración de datos](docs/03-migracion-de-datos.md) | Qué datos se pasan de CONTPAQi y Excel, en qué orden y cómo se cuadran |
+| [04 Pruebas](docs/04-scripts-uat.md) | Los 11 casos que probé, con el resultado de cada uno |
+| [05 Capacitación](docs/05-plan-de-capacitacion.md) | Sesiones por puesto y cómo acompañar el cambio |
+| [06 Soporte](docs/06-soporte-y-mejora-continua.md) | Problemas que encontré, su causa, cómo se resolvieron y qué falta antes de arrancar |
+| [07 Personalizaciones](docs/07-personalizaciones.md) | Tres peticiones de desarrollo y si convenía hacerlas |
 
-Los catálogos cargados en Odoo están en [`datos/`](datos/) y las 19 capturas y el XML timbrado en [`evidencia/`](evidencia/).
-
-## Evidencia destacada
-
-| Trazabilidad del lote producido | Factura con costo de venta |
-| --- | --- |
-| ![Trazabilidad](evidencia/08-trazabilidad-lote-bn25.png) | ![Costo de venta](evidencia/15-factura-con-costo-de-venta.png) |
-| **Factura de anticipo ligada al proyecto** | **Balanza después del cierre de inventario** |
-| ![Anticipo](evidencia/11-factura-anticipo.png) | ![Balanza](evidencia/18-balanza-despues-del-cierre.png) |
-
-## Pendientes antes de un arranque real
-
-1. Cargar el CSD real de la empresa y usar la razón social exacta de su constancia: el ambiente de pruebas aceptó "BIOSUELO NORTE" con el RFC de pruebas, pero en producción el nombre del emisor debe coincidir con la constancia de situación fiscal.
-2. Capturar el RFC y la razón social sin régimen societario de clientes y proveedores (hoy vacíos por ser empresas ficticias).
-3. Crear usuarios por rol para que la aprobación de compras aplique (ver UAT-03).
-4. Enviar la producción terminada a la ubicación Producto terminado (ver [incidencias](docs/06-soporte-y-mejora-continua.md)).
-5. Registrar los costos de obra (laboratorio, maquinaria) con la cuenta analítica del proyecto para medir su margen.
+Los catálogos que cargué están en [`datos/`](datos/) y las 19 capturas con el XML timbrado en [`evidencia/`](evidencia/).
 
 ## Autor
 
