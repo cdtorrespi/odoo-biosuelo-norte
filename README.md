@@ -83,9 +83,9 @@ Los catálogos cargados en Odoo están en [`datos/`](datos/) y las 19 capturas y
 
 | Trazabilidad del lote producido | Factura con costo de venta |
 | --- | --- |
-| ![Trazabilidad](evidencia/08-trazabilidad-lote-bn25.jpg) | ![Costo de venta](evidencia/15-factura-con-costo-de-venta.jpg) |
+| ![Trazabilidad](evidencia/08-trazabilidad-lote-bn25.png) | ![Costo de venta](evidencia/15-factura-con-costo-de-venta.png) |
 | **Factura de anticipo ligada al proyecto** | **Balanza después del cierre de inventario** |
-| ![Anticipo](evidencia/11-factura-anticipo.jpg) | ![Balanza](evidencia/18-balanza-despues-del-cierre.jpg) |
+| ![Anticipo](evidencia/11-factura-anticipo.png) | ![Balanza](evidencia/18-balanza-despues-del-cierre.png) |
 
 ## Pendientes antes de un arranque real
 
